@@ -13,7 +13,7 @@ import SectionReorderButtons, { swapSectionOrderInTables } from '../components/S
 import { formatDateDDMMYYYY, formatWeekdayDateDDMMYYYY } from '../utils/dateFormat';
 
 const Dashboard = () => {
-  const { user, serverOrigin } = useAuth();
+  const { user, serverOrigin, updateUser } = useAuth();
   const { theme, toggleTheme, setTheme, isLight } = useTheme();
   const isOwner = user?.role === 'owner';
   const [tables, setTables] = useState([]);
@@ -195,6 +195,16 @@ const Dashboard = () => {
       fetchTables(true);
     });
 
+    socket.on('staff-permission-update', (payload) => {
+      if (!payload || !payload.userId || Number(payload.userId) === Number(user?.id)) {
+        const nextPerm = Boolean(payload?.can_settle_bill);
+        if (payload?.userId && Number(payload.userId) === Number(user?.id)) {
+          updateUser?.({ can_settle_bill: nextPerm });
+        }
+        window.dispatchEvent(new CustomEvent('bestbill-staff-permission-updated', { detail: payload }));
+      }
+    });
+
     const handleResume = () => {
       if (document.visibilityState === 'visible') {
         if (!socket.connected) socket.connect();
@@ -236,7 +246,7 @@ const Dashboard = () => {
       window.removeEventListener('bestbill-server-changed', handleServerChanged);
       window.removeEventListener('bestbill-manual-refresh', handleManualRefresh);
     };
-  }, [user, serverOrigin]);
+  }, [user?.id, user?.hotel_id, serverOrigin]);
 
   const openTable = (table) => {
     if (!table) return;
