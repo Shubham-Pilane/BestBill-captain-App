@@ -831,8 +831,8 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
       <div className="order-modal-container" style={{ width: '100%', maxWidth: '1280px', height: isMobile ? '100dvh' : '92vh', backgroundColor: 'var(--bg-base)', borderRadius: isMobile ? 0 : '32px', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 30px 90px rgba(0,0,0,0.9)', border: isMobile ? 'none' : '1px solid var(--border-color)', position: 'relative' }}>
         
         {/* Header - Matching Screenshot Style */}
-        <div className="order-modal-header" style={{ padding: isMobile ? 'max(env(safe-area-inset-top, 16px), 16px) 16px 16px 16px' : '16px 24px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--bg-card)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div className="order-modal-header" style={{ padding: isMobile ? 'calc(var(--sat) + 12px) 16px 14px 16px' : '16px 24px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', backgroundColor: 'var(--bg-card)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0, flex: 1 }}>
             <div style={{
               minWidth: '48px', 
               padding: '0 8px',
@@ -895,7 +895,8 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
               display: 'flex', 
               alignItems: 'center', 
               justifyContent: 'center',
-              transition: 'all 0.2s'
+              transition: 'all 0.2s',
+              flexShrink: 0
             }}
           >
             <X size={20} />
@@ -1088,7 +1089,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
             </div>
             
             {/* Menu Items List - Neat & Compact Cards */}
-            <div style={{ flex: 1, padding: '16px 20px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: isMobile && orderItems.length > 0 ? '80px' : '16px' }}>
+            <div style={{ flex: 1, padding: '16px 20px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: isMobile && orderItems.length > 0 ? 'calc(var(--sab) + 96px)' : 'calc(var(--sab) + 24px)' }}>
               {items.map(item => {
                 const cartItem = orderItems.find(i => (i.menu_item_id || i.id) === item.id);
                 const currentQty = cartItem ? cartItem.quantity : 0;
@@ -1258,7 +1259,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
               onClick={() => setIsMobileCartOpen(true)}
               style={{
                 position: 'absolute',
-                bottom: '16px',
+                bottom: 'calc(var(--sab) + 16px)',
                 left: '16px',
                 right: '16px',
                 backgroundColor: '#0ea5e9',
@@ -1321,7 +1322,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
                 }}
               >
                 {/* Drawer Header */}
-                <div style={{ padding: 'max(env(safe-area-inset-top, 16px), 16px) 16px 12px 16px', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-card)' }}>
+                <div style={{ padding: 'calc(var(--sat) + 12px) 16px 12px 16px', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-card)', flexShrink: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Receipt size={16} color="#0ea5e9" />
                     <h3 style={{ fontSize: '15px', fontWeight: 900, color: 'var(--text-primary)', margin: 0 }}>Active Selection ({orderItems.length})</h3>
@@ -1525,7 +1526,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
                 </div>
 
                 {/* Drawer Cart Footer - Compact Bottom Section */}
-                <div style={{ padding: '10px 16px', backgroundColor: 'var(--bg-card)', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ padding: '12px 16px calc(var(--sab) + 16px)', backgroundColor: 'var(--bg-card)', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span style={{ color: 'var(--text-muted)', fontSize: '10px', fontWeight: 900, textTransform: 'uppercase' }}>DISCOUNT</span>
@@ -2093,7 +2094,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
                   onClick={scrollToReceiptBottom}
                   style={{
                     position: 'absolute',
-                    bottom: isMobile ? '80px' : '16px',
+                    bottom: isMobile ? 'calc(var(--sab) + 80px)' : '16px',
                     left: isMobile ? '50%' : 'calc((100% - 340px) / 2)',
                     transform: 'translateX(-50%)',
                     zIndex: 100,
@@ -2119,7 +2120,7 @@ const MobileOrderModal = ({ table, onClose, initialMenu, allTables: passedTables
               )}
 
               {/* Settlement Right Side */}
-              <div style={{ width: isMobile ? '100%' : '340px', padding: isMobile ? '20px' : '28px', backgroundColor: 'var(--bg-base)', display: 'flex', flexDirection: 'column', gap: '16px', overflowY: 'auto', borderTop: isMobile ? '1px solid var(--border-color)' : 'none' }}>
+              <div style={{ width: isMobile ? '100%' : '340px', padding: isMobile ? '20px 20px calc(var(--sab) + 24px)' : '28px', backgroundColor: 'var(--bg-base)', display: 'flex', flexDirection: 'column', gap: '16px', overflowY: 'auto', borderTop: isMobile ? '1px solid var(--border-color)' : 'none' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       {!billData.is_paid && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>

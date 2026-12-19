@@ -14,6 +14,11 @@
     "StatusBar": {
       "style": "DARK",
       "backgroundColor": "#0f172a"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
     }
   }
 }

@@ -61,9 +61,16 @@ const CaptainShell = () => {
   }
 
   return (
-    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-base)' }}>
+    <div style={{
+      height: '100dvh',
+      display: 'flex',
+      flexDirection: 'column',
+      overflow: 'hidden',
+      backgroundColor: 'var(--bg-base)',
+      paddingBottom: 'var(--sab)'
+    }}>
       <CaptainHeader onOpenServerSettings={() => setServerModalOpen(true)} />
-      <main style={{ flex: 1, padding: '16px', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
+      <main style={{ flex: 1, padding: '16px 16px 24px', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <CaptainDashboard />
       </main>
       <ServerSettingsModal isOpen={serverModalOpen} onClose={() => setServerModalOpen(false)} />
@@ -80,6 +87,9 @@ function App() {
           <CaptainShell />
           <Toaster
             position="top-right"
+            containerStyle={{
+              top: 'calc(var(--sat) + 12px)'
+            }}
             toastOptions={{
               style: {
                 background: 'var(--bg-card)',

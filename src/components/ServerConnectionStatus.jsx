@@ -130,7 +130,9 @@ const ServerConnectionStatus = ({ compact = false, showDetailsAlways = false }) 
         border: '1px solid rgba(14, 165, 233, 0.2)',
         color: '#0ea5e9',
         fontSize: '12px',
-        fontWeight: 700
+        fontWeight: 700,
+        whiteSpace: 'nowrap',
+        flexShrink: 0
       }}>
         <RefreshCw size={13} style={{ animation: 'spin 1.5s linear infinite' }} />
         {compact ? 'Checking' : 'Checking...'}
@@ -153,7 +155,9 @@ const ServerConnectionStatus = ({ compact = false, showDetailsAlways = false }) 
           color: '#b45309',
           fontSize: '12px',
           fontWeight: 700,
-          cursor: 'pointer'
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+          flexShrink: 0
         }}
       >
         <RefreshCw size={13} style={{ animation: 'spin 1.2s linear infinite' }} />
@@ -172,7 +176,9 @@ const ServerConnectionStatus = ({ compact = false, showDetailsAlways = false }) 
         borderRadius: '100px',
         backgroundColor: 'rgba(34, 197, 94, 0.1)',
         border: '1px solid rgba(34, 197, 94, 0.3)',
-        transition: 'all 0.2s ease'
+        transition: 'all 0.2s ease',
+        whiteSpace: 'nowrap',
+        flexShrink: 0
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{ position: 'relative', display: 'flex', height: '8px', width: '8px' }}>
@@ -206,7 +212,9 @@ const ServerConnectionStatus = ({ compact = false, showDetailsAlways = false }) 
           borderRadius: '100px',
           backgroundColor: 'rgba(239, 68, 68, 0.12)',
           border: '1px solid rgba(239, 68, 68, 0.4)',
-          cursor: 'pointer'
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+          flexShrink: 0
         }}
       >
         <span style={{ display: 'inline-flex', borderRadius: '50%', height: '8px', width: '8px', backgroundColor: '#dc2626' }}></span>
